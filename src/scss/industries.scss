@@ -1,0 +1,63 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.industries-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  @include media(desktop) {
+    flex-direction: row-reverse;
+    gap: 42px;
+    margin-top: 64px;
+    align-items: center;
+  }
+}
+
+.industries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.industries-item {
+  display: flex;
+  gap: 16px;
+
+  @include media(desktop) {
+    align-items: center;
+  }
+}
+
+.industries-text {
+  font-weight: 275;
+  font-size: 16px;
+  line-height: 130%;
+}
+
+.industries-name {
+  font-weight: 500;
+}
+
+.industries-svg {
+  width: 8px;
+  height: 8px;
+}
+
+.industries-img {
+  @include media(to-desktop) {
+    border-radius: 24px;
+    width: 343px;
+    height: 169px;
+  }
+
+  @include media(desktop) {
+    border-radius: 32px;
+    width: 628px;
+    height: 310px;
+  }
+}

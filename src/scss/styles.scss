@@ -1,0 +1,27 @@
+@use './common/global.scss';
+@use './header.scss';
+@use './hero.scss';
+@use './about.scss';
+@use './what-we-do.scss';
+@use './solutions.scss';
+@use './process.scss';
+@use './industries.scss';
+@use './why.scss';
+@use './work.scss';
+
+@use './footer.scss';
+@use './cookie-popup.scss';
+
+@use './pages.scss';
+
+:root {
+  font-family: "Poppins", sans-serif;
+  background-color: #F0F1FA;
+  color: #17171B;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}

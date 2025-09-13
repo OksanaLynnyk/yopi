@@ -1,0 +1,125 @@
+@use './mixins' as *;
+@use './breakpoints' as bp;
+
+body {
+  margin: 0;
+}
+
+body.preload {
+  position: relative;
+}
+
+body.preload::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+
+body.loaded::before {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.section {
+  @include media(to-desktop) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  @include media(desktop) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+.container {
+  margin: 0 auto;
+
+  @include media(to-desktop) {
+    max-width: 373px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  @include media(desktop) {
+    max-width: 1442px;
+    padding-left: 81px;
+    padding-right: 81px;
+  }
+
+  h2 {
+    letter-spacing: -0.02em;
+    font-weight: 500;
+
+    @include media(to-desktop) {
+      text-align: center;
+      font-size: 44px;
+      line-height: 120%;
+    }
+
+    @include media(desktop) {
+      font-size: 64px;
+      line-height: 100%;
+    }
+  }
+}
+
+.section-title {
+  background: #d9dbe4;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 130%;
+  border-radius: 12px;
+  padding: 8px 12px;
+  width: fit-content;
+  height: 34px;
+}
+
+.title-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  @include media(desktop) {
+    justify-content: space-between;
+  }
+}
+
+.desk {
+  @include media(to-desktop) {
+    display: none;
+  }
+}
+
+.mb {
+  @include media(desktop) {
+    display: none;
+  }
+}
+
+a:focus,
+button:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 40px;
+}

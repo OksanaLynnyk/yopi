@@ -1,0 +1,125 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.solutions-container {
+  @include media(desktop) {
+    position: relative;
+  }
+}
+
+.solutions-text {
+  font-weight: 275;
+  font-size: 24px;
+
+  @include media(to-desktop) {
+    line-height: 130%;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+
+  @include media(desktop) {
+    line-height: 140%;
+    margin-top: 80px;
+    width: 435px;
+  }
+}
+
+.solutions-img {
+  @include media(to-desktop) {
+    width: 361px;
+    height: 87px;
+    position: relative;
+    left: -8px;
+  }
+
+  @include media(desktop) {
+    width: 1387px;
+    height: 326px;
+    position: absolute;
+    top: 128px;
+    left: 40px;
+  }
+}
+
+.solutions-list {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 16px;
+
+    &:last-of-type {
+      margin-top: 16px;
+    }
+  }
+
+  @include media(desktop) {
+    width: 869px;
+    justify-content: space-between;
+    margin-left: auto;
+    align-items: center;
+
+    &:last-of-type {
+      margin-top: 24px;
+    }
+  }
+}
+
+.solutions-title {
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 130%;
+
+  @include media(to-desktop) {
+    text-align: center;
+  }
+
+  @include media(desktop) {
+    width: 270px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.solutions-items {
+  background-color: #d9dbe4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid transparent;
+  background-image: linear-gradient(#d9dbe4, #d9dbe4),
+    linear-gradient(90deg, #54c9f4 0%, #5b5d67 100%);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+
+  @include media(to-desktop) {
+    border-radius: 12px;
+    padding: 16px 31px;
+    width: 343px;
+  }
+
+  @include media(desktop) {
+    border-radius: 16px;
+    padding: 24px;
+    width: 270px;
+    height: 132px;
+  }
+}
+
+.solutions-list-text {
+  font-weight: 300;
+  line-height: 130%;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+  }
+}

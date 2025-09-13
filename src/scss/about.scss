@@ -1,0 +1,133 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.about-text {
+  font-weight: 275;
+
+  @include media(to-desktop) {
+    font-size: 22px;
+    line-height: 140%;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  @include media(desktop) {
+    font-size: 28px;
+    line-height: 160%;
+    grid-area: text;
+  }
+}
+
+.about-accent {
+  color: #217dff;
+  line-height: 140%;
+
+  @include media(to-desktop) {
+    font-weight: 500;
+    font-size: 26px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  @include media(desktop) {
+    margin-top: 32px;
+    font-weight: 400;
+    font-size: 44px;
+    grid-area: accent;
+  }
+}
+
+.about-img {
+  height: 248px;
+
+  @include media(to-desktop) {
+    border-radius: 24px;
+    width: 342px;
+    height: 180px;
+    margin-top: 32px;
+  }
+
+  @include media(desktop) {
+    border-radius: 32px;
+    width: 628px;
+    height: 330px;
+    margin-top: 24px;
+    grid-area: image;
+  }
+}
+
+.about-description {
+  font-weight: 300;
+  line-height: 140%;
+
+  @include media(to-desktop) {
+    margin-top: 32px;
+    font-size: 14px;
+    text-align: center;
+    grid-area: description;
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+  }
+}
+
+.about-list {
+  @include media(to-desktop) {
+    margin-top: 24px;
+  }
+
+  @include media(desktop) {
+    margin-top: 80px;
+    grid-area: list;
+  }
+}
+
+.about-name,
+.about-list-description {
+  line-height: 130%;
+
+  @include media(to-desktop) {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  @include media(desktop) {
+    display: inline-block;
+    font-size: 16px;
+  }
+}
+
+.about-name {
+  font-weight: 500;
+
+  @include media(to-desktop) {
+    &:last-of-type {
+      margin-top: 16px;
+    }
+  }
+
+  @include media(desktop) {
+    &:last-of-type {
+      margin-top: 24px;
+    }
+  }
+}
+
+.about-list-description {
+  font-weight: 300;
+}
+
+.about-wrapper {
+  @include media(desktop) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-column-gap: 78px;
+    margin-top: 56px;
+    grid-template-areas:
+      'text    description'
+      'accent  image'
+      'list    image';
+  }
+}

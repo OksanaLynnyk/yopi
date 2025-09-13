@@ -1,0 +1,77 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.section-what-we-do {
+  @include media(to-desktop) {
+    h2 {
+      font-size: 40px;
+    }
+  }
+}
+
+.what-we-do-list {
+  display: flex;
+
+  @include media(to-desktop) {
+    margin-top: 40px;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  @include media(desktop) {
+    margin-top: 56px;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    row-gap: 48px;
+  }
+}
+
+.what-we-do-item {
+  @include media(to-desktop) {
+    &:nth-of-type(5) {
+      .what-we-do-name {
+        letter-spacing: -0.01em;
+      }
+    }
+  }
+
+  @include media(desktop) {
+    width: 628px;
+  }
+}
+
+.what-we-do-img {
+  @include media(to-desktop) {
+    border-radius: 24px;
+    width: 343px;
+    height: 172px;
+    margin-bottom: 12px;
+  }
+
+  @include media(desktop) {
+    border-radius: 32px;
+    width: 628px;
+    height: 314px;
+    margin-bottom: 24px;
+  }
+}
+
+.what-we-do-name {
+  margin-bottom: 8px;
+  font-weight: 400;
+  line-height: 130%;
+
+  @include media(to-desktop) {
+    font-size: 24px;
+  }
+
+  @include media(desktop) {
+    font-size: 32px;
+  }
+}
+
+.what-we-do-description {
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 130%;
+}

@@ -1,0 +1,98 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.footer {
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background-color: #17171b;
+  color: #f0f1fa;
+}
+
+.footer-container {
+  @include media(desktop) {
+    position: relative;
+  }
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 16px;
+    width: 257px;
+    margin: 0 auto;
+  }
+
+  @include media(desktop) {
+    gap: 19px;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.footer-mail,
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-contact-text {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 130%;
+}
+
+.footer-text {
+  font-weight: 300;
+  line-height: 130%;
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer-list-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    margin-top: 40px;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @include media(desktop) {
+    margin-top: 86px;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+}
+
+.footer-list {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.footer-link {
+  transition: all 300ms ease;
+  font-weight: 300;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  line-height: 130%;
+
+  @include media(to-desktop) {
+    font-size: 12px;
+  }
+
+  @include media(desktop) {
+    font-size: 14px;
+  }
+
+  &:hover,
+  &:focus {
+    color: #217dff;
+  }
+}
